@@ -1,18 +1,27 @@
 [project]
-name = "mcp-security-sanitizer"
-version = "0.1.0"
-description = "An MCP service and chatbot client for local secret and PII scrubbing."
+name = "guardrail-mcp"
+version = "0.2.0"
+description = "A local MCP server that redacts credentials and personal data before text is shared with a model."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "fastmcp>=2.0.0,<3.0.0",
-    "uvicorn>=0.30.0",
-    "langchain>=1.0.0",
-    "langchain-groq>=1.0.0",
-    "langchain-mcp-adapters>=0.3.1",
-    "mcp>=1.9.0,<2.0.0",
-    "python-dotenv>=1.0.0",
 ]
 
-[tool.uv]
-package = false
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+guardrail-mcp = "guardrail_mcp.server:main"
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["guardrail_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
